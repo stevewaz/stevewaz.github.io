@@ -11,6 +11,7 @@ export default {
   accent: '#B5441C',
   ground: '#A33A15',
   runsOn: 'iPhone, iPad and Mac',
+  android: true,
   headline: 'Pick a bell. Pick your moves. Start.',
   intro: 'Take a kettlebell from the rack, tap the moves you want, and go. All 121 moves are shown by a moving figure, for beginners through to advanced lifters.',
   features: [

@@ -11,6 +11,7 @@ export default {
   accent: '#7B5EA7',
   ground: '#4B3470',
   runsOn: 'iPhone, iPad and Mac',
+  android: true,
   headline: 'Run your kennel from one simple board.',
   intro: 'Bookings, customers and pets, vaccination records, check-in and check-out, and invoices, all in one place on your iPhone, iPad or Mac. It keeps working when the internet drops.',
   features: [
