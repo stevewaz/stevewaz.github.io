@@ -16,7 +16,7 @@ export default {
   features: [
     { title: '121 moves', text: 'Beginner, intermediate and advanced, each with a moving figure to follow.' },
     { title: 'Workouts for 16 sports', text: 'Running, golf, climbing, hockey and more, with moves chosen for what each sport asks of you.' },
-    { title: 'Ready-made workouts', text: 'Start with a first kettlebell day, a whole-body mix or a set every minute, or tap Surprise me.' },
+    { title: 'Ready-made workouts', text: 'Start with a first kettlebell day, a whole-body mix or a set every minute, or tap Surprise me. Or build your own on the rack and save it.' },
     { title: 'Weights that suit you', text: 'Tell it which bells you own and it suggests one for each move.' },
     { title: 'Easy to see mid-set', text: 'Turn your phone sideways during a workout for one huge number. Voice and beeps keep you on track.' },
     { title: 'Everything stays with you', text: 'Your workouts are saved on your device. There is no account and no server.' },

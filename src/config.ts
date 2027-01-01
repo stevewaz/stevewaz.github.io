@@ -8,9 +8,9 @@ export const site = {
   /** The company name. Change it here and it changes everywhere. */
   name: 'WazWare',
   /** The big line at the top of the home page. */
-  headline: 'Apps for the kitchen, the sideline, game night and the gym.',
+  headline: 'Apps for the kitchen, the kennel, the sideline, game night and the gym.',
   lead: 'WazWare makes simple apps for iPhone and iPad. They are in beta testing now, and you can help us get them right.',
-  tagline: 'Apps for iPhone and iPad, for home cooks, coaches, families and anyone with a kettlebell. Now in beta testing on TestFlight.',
+  tagline: 'Apps for iPhone and iPad, for home cooks, coaches, families, kennels and anyone with a kettlebell. Now in beta testing on TestFlight.',
   /** Where feedback and questions go (it appears on the Support, Terms, Privacy and Refunds pages). */
   contactEmail,
   /** Every email link on the site pre-fills this subject, so a Gmail filter can match it ("subject:[WazWare]"). */
