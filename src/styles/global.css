@@ -1,11 +1,11 @@
 :root {
   --bg: #ffffff; --ink: #15171a; --muted: #565b63; --card: #ffffff; --border: #dcdfe3; --band: #f1f2f3;
-  --brand: #c9241f; --on-brand: #ffffff; --accent: #c9241f;
+  --brand: #16405b; --on-brand: #ffffff; --accent: #16405b;
   --radius: 14px; --shadow: none;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #151618; --ink: #f4f4f2; --muted: #b0b4ba; --card: #1e2023; --border: #36393e; --band: #1e2023; --brand: #ff7a70; --on-brand: #15171a; --accent: #ff7a70; }
+  :root { --bg: #151618; --ink: #f4f4f2; --muted: #b0b4ba; --card: #1e2023; --border: #36393e; --band: #1e2023; --brand: #ffc53d; --on-brand: #15171a; --accent: #ffc53d; }
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 56px; }
@@ -26,7 +26,7 @@ p { margin: 0 0 1em; }
 .narrow { max-width: 720px; }
 .section { padding: 56px 0; }
 .section:first-child h2:first-child { margin-top: 0; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--brand); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 10; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--brand); color: var(--on-brand); padding: 8px 14px; border-radius: 8px; z-index: 10; }
 .skip:focus { left: 8px; }
 
 .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }

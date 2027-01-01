@@ -1,4 +1,5 @@
 ---
+import Logo from '../components/Logo.astro';
 import { site, listedApps, appGroups, href } from '../config';
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
@@ -20,12 +21,13 @@ const grouped = appGroups.map((name) => ({ name, items: listedApps.filter((a) =>
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap bar">
-        <a class="brand" href={href()}><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#E5322D" /><path d="M6.5 10l4.6 12.5L16 12l4.9 10.5L25.500 10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>{site.name}</a>
+        <a class="brand" href={href()}><Logo />{site.name}</a>
         <nav aria-label="Main">
           <details class="menu">
             <summary>Apps</summary>
@@ -56,7 +58,7 @@ const grouped = appGroups.map((name) => ({ name, items: listedApps.filter((a) =>
       <div class="wrap">
         <div class="cols">
           <div>
-            <a class="brand" href={href()}><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#E5322D" /><path d="M6.5 10l4.6 12.5L16 12l4.9 10.5L25.500 10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>{site.name}</a>
+            <a class="brand" href={href()}><Logo />{site.name}</a>
             <p class="muted">{site.tagline}</p>
           </div>
           <div>
