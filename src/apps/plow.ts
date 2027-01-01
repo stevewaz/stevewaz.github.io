@@ -26,23 +26,5 @@ export default {
     { title: 'Works offline, with backups', text: 'Your lots, visits and photos are saved on your device in a real database, so it works in a parking lot with no signal. Weather and map tiles need a connection. Save everything to a backup file from Settings and restore it on a new phone.' },
   ],
   good: ['iPhone and iPad, with a web version for testing', 'Works with no signal', 'Plow never touches your payments'],
-  cost: 'Plow is in beta and runs on your own device. If pricing is introduced later, it will be announced well ahead of time.',
   notYet: 'Plow is new. Your data lives on your device, and there is no automatic sync between devices yet, so make a backup file from Settings now and then: a lost or reset phone means lost records since your last backup. A visit log is a record you keep, not legal advice, and it does not replace insurance.',
-  /** Planned prices, for the Pricing page. */
-  pricing: {
-    sizedBy: 'One price for the whole season',
-    plans: [
-      {
-        name: 'Season pass', price: '$25', per: '/season', best: true,
-        blurb: 'For an owner-operator with their own truck.',
-        features: ['One-tap visits with time, GPS, weather and photos', 'Proof report with a tamper-evident fingerprint', 'Snow or lawn pricing, invoices and texting', 'Works offline, with backups'],
-      },
-      {
-        name: 'Crews', price: 'Later',
-        blurb: 'A separate app for dispatchers and drivers.',
-        features: ['Dispatch dashboard and live map', 'A driver app', 'A view for customers and property managers'],
-        soon: true,
-      },
-    ],
-  },
 } satisfies AppFile;

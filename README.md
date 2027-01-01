@@ -1,7 +1,7 @@
 # The apps site
 
 The WazWare company site (Astro). It introduces the apps in beta on TestFlight, one section each, and holds the support,
-terms, privacy and refund pages. It is the page Stripe and customers will look at.
+terms, privacy and refund pages. Prices are left to the app stores.
 
 ```bash
 npm install
@@ -24,7 +24,7 @@ npm run build      # writes dist/
 2. Add a 256 by 256 icon at `public/img/<address>.png`.
 3. Run `npm run build`. If something is missing or misspelled, the build stops and says what to fix.
 
-The menu, footer, home page, Pricing page and the app's own pages pick it up. `stage` decides what people see:
+The menu, footer, home page and the app's own pages pick it up. `stage` decides what people see:
 
 | `stage` | What it does |
 | --- | --- |
@@ -51,4 +51,3 @@ site ever lives under a sub-path, build with `SITE_BASE=/that-path`.
 * Pick the name and buy the domain; update `site.name`, `SITE_URL` and each app's `appUrl` (point them at the domain).
 * Real contact email; have the legal pages reviewed, then set `legalReviewed: true`.
 * Screenshots of each app on its page.
-* Pricing, once decided, in each app's `pricing` text.

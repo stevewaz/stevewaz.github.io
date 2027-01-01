@@ -24,16 +24,4 @@ export default {
     { title: 'Works offline', text: 'The whole book is saved on your device, so it opens in a kitchen with no signal.' },
   ],
   good: ['No sign-up', 'Works with no internet', 'Light and dark'],
-  cost: 'Heirloom is free while it is in beta, including sharing a family kitchen.',
-  /** Planned prices, for the Pricing page. */
-  pricing: {
-    sizedBy: 'One plan for the whole family',
-    plans: [
-      {
-        name: 'Plus', price: '$1.99', per: '/month', best: true,
-        blurb: 'Everything in Heirloom.',
-        features: ['Unlimited recipes', 'Scan a recipe card with your camera', 'Share a kitchen with your family', 'Meal planning and a smart shopping list', 'Works offline'],
-      },
-    ],
-  },
 } satisfies AppFile;

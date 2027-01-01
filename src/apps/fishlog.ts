@@ -28,17 +28,5 @@ export default {
     { title: 'Works offline, light and dark', text: 'Your log, trips and insights work with no connection. Weather, tides and the map layers need one.' },
   ],
   good: ['Your log works with no signal', 'Your saved spots stay private', 'An account is optional'],
-  cost: 'FishLog is in beta. If pricing is introduced later, it will be announced well ahead of time.',
   account: 'An account backs up your catches and trips and syncs them between your devices. Your log also works on this device without one.',
-  /** Planned prices, for the Pricing page. */
-  pricing: {
-    sizedBy: 'One plan, just for you',
-    plans: [
-      {
-        name: 'Plus', price: '$1.99', per: '/month', best: true,
-        blurb: 'Everything in FishLog.',
-        features: ['Unlimited catches and trips', 'Photos, insights, conditions and moon', 'A map for the water with saved spots', 'Sync across your devices'],
-      },
-    ],
-  },
 } satisfies AppFile;

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import AppButton from '../components/AppButton.astro';
-import { apps, listedApps, stageLabel, site, href, platforms } from '../config';
+import { apps, listedApps, stageLabel, site, href, platforms, stageNote } from '../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
@@ -38,7 +38,7 @@ const listed = app.stage !== 'unlisted';
     <div class="wrap section split">
       <div>
         <h2>{stageLabel[app.stage]}</h2>
-        <p>{app.cost}</p>
+        <p>{stageNote(app)}</p>
         {app.account && <p>{app.account}</p>}
         {app.notYet && <p class="note">{app.notYet}</p>}
       </div>

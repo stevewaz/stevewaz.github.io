@@ -25,17 +25,5 @@ export default {
     { title: 'Nine sports', text: 'Girls\' lacrosse, boys\' lacrosse, basketball, volleyball, field hockey, ice hockey, soccer, football and flag football.' },
   ],
   good: ['Everyone on the team stays in step', 'Draw with your finger on iPad', 'Works offline'],
-  cost: 'Coach Board is in beta for coaches. Pricing for teams will be announced before launch.',
   account: 'Coaches and players each sign in with an email address. The coach starts the team, and players join it with a short code.',
-  /** Planned prices, for the Pricing page. */
-  pricing: {
-    sizedBy: 'One price for you and your teams',
-    plans: [
-      {
-        name: 'Coach', price: '$10', per: '/month', best: true,
-        blurb: 'Everything in Coach Board.',
-        features: ['Nine sports', 'Play designer and animated plays', 'Roster, schedule and reminders', 'Team chat', 'Players join with a code and never pay'],
-      },
-    ],
-  },
 } satisfies AppFile;

@@ -26,17 +26,5 @@ export default {
     { title: 'Works offline', text: 'Your workouts and progress are saved on your device, so it works anywhere, even without a signal.' },
   ],
   good: ['iPhone, iPad and Mac, with a web version for testing', 'No weights, no gym, no account', 'Works with no internet'],
-  cost: 'Steady is in beta and runs on your own device, with no account and no card.',
   notYet: 'Steady is new and the exercises have not yet been reviewed by a physiotherapist. Check with your doctor before starting a new exercise programme, and stop if anything hurts.',
-  /** Planned prices, for the Pricing page. */
-  pricing: {
-    sizedBy: 'One plan, just for you',
-    plans: [
-      {
-        name: 'Plus', price: '$1.99', per: '/month', best: true,
-        blurb: 'Everything in Steady.',
-        features: ['Workouts that fit your day and how you feel', 'Easy on sensitive spots', 'Road to 100 and ready-made workouts', 'Animated demonstrations and spoken cues', 'No account needed'],
-      },
-    ],
-  },
 } satisfies AppFile;

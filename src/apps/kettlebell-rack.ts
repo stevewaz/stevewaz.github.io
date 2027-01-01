@@ -22,6 +22,5 @@ export default {
     { title: 'Everything stays with you', text: 'Your workouts are saved on your device. There is no account and no server.' },
   ],
   good: ['No account', 'Works with no internet', 'Beginner to advanced'],
-  cost: 'Kettlebell Rack is free while it is in beta. If pricing is introduced later, it will be announced well ahead of time.',
   notYet: 'The moves and suggested weights have not yet been reviewed by a qualified coach. Start light, check with your doctor before starting a new exercise programme, and stop if anything hurts.',
 } satisfies AppFile;

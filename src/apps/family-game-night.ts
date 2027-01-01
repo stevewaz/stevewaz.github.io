@@ -27,16 +27,4 @@ export default {
     { title: 'Know when it is your turn', text: 'Turn on notifications to hear when a game is waiting for you, someone starts one, or a game finishes.' },
   ],
   good: ['No sign-up needed to play', 'Join a family with a QR code', 'A leaderboard for the whole family'],
-  cost: 'Every game is free while Family Game Night is in beta, including family matches.',
-  /** Planned prices, for the Pricing page. */
-  pricing: {
-    sizedBy: 'One plan for the whole family',
-    plans: [
-      {
-        name: 'Family', price: '$1.99', per: '/month', best: true,
-        blurb: 'Every game, for everyone at home.',
-        features: ['All eight games', 'Computer opponents and passing the phone around', 'Family matches, turn by turn', 'The family leaderboard'],
-      },
-    ],
-  },
 } satisfies AppFile;

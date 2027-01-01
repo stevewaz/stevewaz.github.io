@@ -48,7 +48,6 @@ const grouped = appGroups.map((name) => ({ name, items: listedApps.filter((a) =>
               {listedApps.some((a) => a.stage === 'beta') && <div class="wrap menu-all"><a href={href() + '#testing'}>How testing works</a></div>}
             </div>
           </details>
-          <a href={href('pricing/')}>Pricing</a>
           <a href={href('support/')}>Support</a>
         </nav>
       </div>
@@ -72,7 +71,6 @@ const grouped = appGroups.map((name) => ({ name, items: listedApps.filter((a) =>
           </div>
           <div>
             <h4>Help</h4>
-            <a href={href('pricing/')}>Pricing</a>
             <a href={href('support/')}>Support</a>
             <a href={site.contactHref}>Send feedback</a>
           </div>

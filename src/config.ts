@@ -21,7 +21,7 @@ export const site = {
   legalReviewed: false,
 };
 
-/** The headings the Apps menu, the footer and the Pricing page list apps under, in order. Add one here when an app doesn't fit. */
+/** The headings the Apps menu and the footer list apps under, in order. Add one here when an app doesn't fit. */
 export const appGroups = ['Work', 'Family', 'Health and outdoors'] as const;
 export type AppGroup = (typeof appGroups)[number];
 
@@ -30,24 +30,10 @@ export type AppGroup = (typeof appGroups)[number];
  *   soon      listed as "Coming soon", with a button to ask about it
  *   beta      on TestFlight, with a button to join
  *   live      in a store (fill in `stores`), with buttons to get it
- *   unlisted  has its own page, but isn't on the home page, in the menu or on the Pricing page
+ *   unlisted  has its own page, but isn't on the home page or in the menu
  */
 export const stages = ['soon', 'beta', 'live', 'unlisted'] as const;
 export type Stage = (typeof stages)[number];
-
-export interface Plan {
-  name: string;
-  /** "$19", or a word such as "Later" when there is no price yet. */
-  price: string;
-  /** "/month", "/year"... Left out when there is no price. */
-  per?: string;
-  blurb: string;
-  features: string[];
-  /** The plan most people should start with. */
-  best?: boolean;
-  /** Not built yet: shown dimmed, with a "Coming later" label instead of a button. */
-  soon?: boolean;
-}
 
 /** What an app's file holds. Its address and icon come from the file's name: heirloom.ts is /heirloom/ and public/img/heirloom.png. */
 export interface AppFile {
@@ -81,14 +67,10 @@ export interface AppFile {
   features: { title: string; text: string }[];
   /** Three short facts for its section. */
   good: string[];
-  /** What it costs today, in a sentence. */
-  cost: string;
   /** Honest notes about what isn't ready yet. */
   notYet?: string;
   /** Set when the app asks people to sign up: who signs up and why. */
   account?: string;
-  /** Planned prices. Leave it out until there are some, and the app stays off the Pricing page. Nothing is charged today, so keep that page honest. */
-  pricing?: { sizedBy: string; plans: Plan[]; note?: string };
 }
 
 export interface App extends AppFile {
@@ -103,12 +85,12 @@ export const apps: App[] = Object.entries(import.meta.glob<AppFile>(['./apps/*.t
     const icon = `img/${slug}.png`;
     const problems = [
       !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) && 'name the file in lower case with dashes, like trail-mix.ts',
-      ['pricing', 'support', 'privacy', 'terms', 'refunds', 'build-an-app', 'join', '404'].includes(slug) && 'the site already has a page at that address',
+      ['support', 'privacy', 'terms', 'refunds', 'build-an-app', 'join', '404'].includes(slug) && 'the site already has a page at that address',
       !existsSync(`public/${icon}`) && `add its icon at public/${icon} (256 by 256)`,
       !stages.includes(file.stage) && `"stage" has to be one of: ${stages.join(', ')}`,
       !appGroups.includes(file.group) && `"group" has to be one of: ${appGroups.join(', ')} (or add it to appGroups in src/config.ts)`,
       file.stage === 'live' && !file.stores?.apple && !file.stores?.google && 'a live app needs a link in "stores"',
-      ...(['name', 'short', 'audience', 'accent', 'ground', 'runsOn', 'headline', 'intro', 'features', 'good', 'cost'] as const).map((k) => (!file[k]?.length || /""/.test(JSON.stringify(file[k]))) && `fill in "${k}"`),
+      ...(['name', 'short', 'audience', 'accent', 'ground', 'runsOn', 'headline', 'intro', 'features', 'good'] as const).map((k) => (!file[k]?.length || /""/.test(JSON.stringify(file[k]))) && `fill in "${k}"`),
     ].filter(Boolean);
     if (problems.length) throw new Error(`src/apps/${slug}.ts: ${problems.join('; ')}`);
     return { ...file, slug, icon };
@@ -143,8 +125,13 @@ export const platforms = (app: App): string =>
 export const androidAsk = (app?: App): string =>
   mail(`${app?.name ?? 'Apps'} on Android`, `Please let me know when I can test ${app?.name ?? 'your apps'} on Android.`);
 
+/** Where an app is today, in a sentence. Prices are left to the app stores. */
+export const stageNote = (app: App): string => ({
+  soon: `We are still building ${app.name}.`,
+  beta: `${app.name} is being tested now, on its way to the App Store.`,
+  live: `${app.name} is in the app store for your device.`,
+  unlisted: `${app.name} is still being worked on, and is not in the app stores yet.`,
+})[app.stage];
+
 /** An app's stage, in a few words. */
 export const stageLabel: Record<Stage, string> = { soon: 'Coming soon', beta: 'In beta on TestFlight', live: 'Available now', unlisted: 'In beta' };
-
-/** Shown on every paid plan. */
-export const pricingTrial = 'Every paid plan will start with a free 14-day trial. Cancel anytime.';

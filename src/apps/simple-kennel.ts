@@ -24,18 +24,6 @@ export default {
     { title: 'Works offline', text: 'Everything is saved on the device first and syncs when it can, so a bad connection never stops you.' },
   ],
   good: ['Syncs between your staff\'s devices', 'Keeps working when the internet drops', 'Locks with Face ID or Touch ID'],
-  cost: 'Simple Kennel is in beta, for your whole team. A simple monthly price will be announced before launch, and you will get plenty of notice.',
   notYet: 'Beta: we are working with our first kennels. Tell us what you need.',
   account: 'Simple Kennel uses an account so your whole team shares one schedule. Sign in with a code sent to your email, or with a password. The owner signs up first, then invites staff by email or with a join code.',
-  /** Planned prices, for the Pricing page. */
-  pricing: {
-    sizedBy: 'One price for your whole kennel',
-    plans: [
-      {
-        name: 'Kennel', price: '$25', per: '/month', best: true,
-        blurb: 'Everything in Simple Kennel, for you and your staff.',
-        features: ['Schedule board that catches conflicts', 'Customers, pets and vaccine checks', 'Check-in, check-out and invoices', 'Your whole team on the same schedule', 'QuickBooks CSV export', 'Works offline'],
-      },
-    ],
-  },
 } satisfies AppFile;
