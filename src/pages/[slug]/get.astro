@@ -1,18 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import StoreBadges from '../../components/StoreBadges.astro';
-import TestButton from '../../components/TestButton.astro';
+import AppButton from '../../components/AppButton.astro';
 import { apps, href } from '../../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 const { app } = Astro.props;
 ---
-<Base title={`Get ${app.name}`} description={`How to get ${app.name} while it is in beta.`}>
+<Base title={`Get ${app.name}`} description={`How to get ${app.name}${app.stage === 'live' ? '' : ' while it is in beta'}.`}>
   <section class="wrap section narrow" style={`--accent:${app.accent}`}>
     <img class="big-icon" src={href(app.icon)} alt="" width="96" height="96" />
     <h1>Get {app.name}</h1>
-    {app.testflight ? (
+    {app.stage === 'live' ? (
+      <p class="lead">{app.name} is available now. Choose your store.</p>
+    ) : app.stage === 'beta' ? (
       <>
         <p class="lead">{app.name} is in beta on iPhone and iPad, through Apple's free TestFlight app.</p>
         <ol class="steps">
@@ -20,7 +22,7 @@ const { app } = Astro.props;
           <li>{app.testflightUrl ? 'Tap the button below on that device.' : 'Install TestFlight from the App Store on your iPhone or iPad.'}</li>
           <li>{app.testflightUrl ? `Choose Install, then open ${app.name}.` : `Open the invitation we send you, and install ${app.name}.`}</li>
         </ol>
-        <p><TestButton app={app} /></p>
+        <p><AppButton app={app} /></p>
       </>
     ) : (
       <p class="lead">{app.name} is not in the stores yet.{app.appUrl && ' You can try the web version, which is for testing only: what you enter is not kept.'}</p>

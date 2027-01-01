@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import StoreBadges from '../components/StoreBadges.astro';
-import TestButton from '../components/TestButton.astro';
-import { apps, betaApps, href } from '../config';
+import AppButton from '../components/AppButton.astro';
+import { apps, listedApps, stageLabel, site, href } from '../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 const { app } = Astro.props;
+const listed = app.stage !== 'unlisted';
 ---
 <Base title={app.name} description={app.short}>
   <section class="poster" style={`--ground:${app.ground}`}>
@@ -18,12 +19,11 @@ const { app } = Astro.props;
         <p class="poster-text">{app.intro}</p>
         <ul class="facts">{app.good.map((g) => <li>{g}</li>)}</ul>
         <div class="cta">
-          {app.testflight && <TestButton app={app} />}
-          {!app.testflight && !app.appUrl && <a class="btn solid" href={href('support/')}>Ask about {app.name}</a>}
-          {app.appUrl && <a class={`btn ${app.testflight ? 'line' : 'solid'}`} href={app.appUrl}>Try the web test version</a>}
+          {(listed || !app.appUrl) && <AppButton app={app} />}
+          {app.appUrl && <a class={`btn ${listed ? 'line' : 'solid'}`} href={app.appUrl}>Try the web test version</a>}
         </div>
       </div>
-      {['simple-kennel', 'fishlog'].includes(app.slug) || app.testflight ? <Scene slug={app.slug} /> : <img class="poster-icon" src={href(app.icon)} alt="" width="256" height="256" />}
+      <Scene app={app} />
     </div>
   </section>
 
@@ -37,14 +37,14 @@ const { app } = Astro.props;
   <section class="band">
     <div class="wrap section split">
       <div>
-        <h2>{app.testflight ? 'In beta on TestFlight' : 'In beta'}</h2>
-        <p>{app.pricing.text}</p>
+        <h2>{stageLabel[app.stage]}</h2>
+        <p>{app.cost}</p>
         {app.account && <p>{app.account}</p>}
         {app.notYet && <p class="note">{app.notYet}</p>}
       </div>
       <div>
         <h3>Where it runs</h3>
-        <p>{app.runsOn}. {app.testflight && 'Testing is on iPhone and iPad.'}</p>
+        <p>{app.runsOn}. {app.stage === 'beta' && 'Testing is on iPhone and iPad.'}</p>
         {app.appUrl && <p>The web version is for testing only. What you enter in it is not kept.</p>}
         <StoreBadges apple={app.stores?.apple} google={app.stores?.google} android={app.android} />
       </div>
@@ -52,9 +52,9 @@ const { app } = Astro.props;
   </section>
 
   <section class="wrap section">
-    <h2>More from WazWare</h2>
+    <h2>More from {site.name}</h2>
     <div class="shelf small">
-      {betaApps.filter((a) => a.slug !== app.slug).map((a) => (
+      {listedApps.filter((a) => a.slug !== app.slug).map((a) => (
         <a href={href(a.slug + '/')}><img src={href(a.icon)} alt="" width="256" height="256" loading="lazy" /><span>{a.name}</span></a>
       ))}
     </div>

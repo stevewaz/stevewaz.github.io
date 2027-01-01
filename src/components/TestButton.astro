@@ -1,7 +1,0 @@
----
-// "Test this app": the app's public TestFlight link once it has one (testflightUrl in src/config.ts), or an email asking to join.
-import { testHref } from '../config';
-import type { App } from '../config';
-const { app } = Astro.props as { app: App };
----
-<a class="btn solid" href={testHref(app)}>{app.testflightUrl ? `Get ${app.name} on TestFlight` : `Ask to test ${app.name}`}</a>

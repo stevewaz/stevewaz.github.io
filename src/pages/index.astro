@@ -1,24 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
-import TestButton from '../components/TestButton.astro';
-import { betaApps, href, site } from '../config';
+import AppButton from '../components/AppButton.astro';
+import { listedApps, stageLabel, href, site } from '../config';
+const featured = listedApps.filter((a) => a.featured);
+const more = listedApps.filter((a) => !a.featured);
 ---
 <Base>
   <section class="intro">
     <div class="wrap">
-      <h1>Apps for the kitchen, the sideline, game night and the gym.</h1>
-      <p class="lead">{site.name} makes simple apps for iPhone and iPad. They are in beta testing now, and you can help us get them right.</p>
+      <h1>{site.headline}</h1>
+      <p class="lead">{site.lead}</p>
     </div>
     <nav class="shelf wrap" aria-label="Our apps">
-      {betaApps.map((a) => (
+      {listedApps.map((a) => (
         <a href={`#${a.slug}`}><img src={href(a.icon)} alt="" width="256" height="256" /><span>{a.name}</span></a>
       ))}
     </nav>
   </section>
 
   <div id="apps">
-    {betaApps.map((a) => (
+    {featured.map((a) => (
       <section class="poster" id={a.slug} style={`--ground:${a.ground}`}>
         <div class="wrap poster-in">
           <div>
@@ -27,17 +29,31 @@ import { betaApps, href, site } from '../config';
             <p class="poster-text">{a.intro}</p>
             <ul class="facts">{a.good.map((g) => <li>{g}</li>)}</ul>
             <div class="cta">
-              <TestButton app={a} />
+              <AppButton app={a} />
               <a class="btn line" href={href(a.slug + '/')} aria-label={`See what ${a.name} does`}>See what it does</a>
             </div>
           </div>
-          <Scene slug={a.slug} />
+          <Scene app={a} />
         </div>
       </section>
     ))}
   </div>
 
-  <section class="wrap section testing" id="testing">
+  {more.length > 0 && (
+    <section class="wrap section" id="more">
+      <h2>More apps</h2>
+      <div class="more">
+        {more.map((a) => (
+          <a href={href(a.slug + '/')} id={a.slug}>
+            <img src={href(a.icon)} alt="" width="256" height="256" loading="lazy" />
+            <div><h3>{a.name}</h3><p>{a.short}</p><p class="stage">{stageLabel[a.stage]}</p></div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {listedApps.some((a) => a.stage === 'beta') && <section class="wrap section testing" id="testing">
     <h2>How testing works</h2>
     <ol>
       <li><h3>Ask to join</h3><p>Choose an app and send us the email address you use for your Apple Account.</p></li>
@@ -45,5 +61,5 @@ import { betaApps, href, site } from '../config';
       <li><h3>Tell us what you think</h3><p>Send feedback from TestFlight or by email. Test versions stop working after 90 days, so keep yours updated.</p></li>
     </ol>
     <p><a href={href('support/')}>Questions about testing? Get in touch.</a></p>
-  </section>
+  </section>}
 </Base>

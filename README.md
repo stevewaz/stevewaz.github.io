@@ -16,14 +16,28 @@ npm run build      # writes dist/
 | `site.name` | The brand name. It is "WazWare"; changing it changes the header, footer and page titles |
 | `site.contactEmail` | Where feedback and questions go. It appears on Support, Terms, Privacy and Refunds |
 | `site.legalReviewed` | Leave `false` until a lawyer has looked at the legal pages. While it is `false` they show a "draft" notice |
-| `apps[]` | Each app's name, text, features, accent colour, icon (`public/img/`), status and live link (`appUrl`) |
+| `site.headline`, `site.lead` | The opening words on the home page |
 
-Apps with `testflight: true` are on the home page, in the menu and on the Pricing page. The others keep their own page but aren't listed.
-Set an app's `testflightUrl` to its public TestFlight link and its button opens TestFlight instead of an email. Each app on the home page
-also needs a drawing in `src/components/Scene.astro`.
+## Adding an app
 
-Each app gets its own page at `/<slug>/` (`/simple-kennel/`, `/coach-board/`, `/heirloom/`, `/family-game-night/`, `/kettlebell-rack/`, `/steady/`, `/fishlog/`) from
-`src/pages/[slug].astro`. Add an app by adding an entry to `apps`.
+1. Copy `src/apps/_template.ts` to `src/apps/<address>.ts` and fill it in. `trail-mix.ts` becomes `/trail-mix/`.
+2. Add a 256 by 256 icon at `public/img/<address>.png`.
+3. Run `npm run build`. If something is missing or misspelled, the build stops and says what to fix.
+
+The menu, footer, home page, Pricing page and the app's own pages pick it up. `stage` decides what people see:
+
+| `stage` | What it does |
+| --- | --- |
+| `soon` | Listed as coming soon, with a button to ask about it |
+| `beta` | A TestFlight button: `testflightUrl` if there is one, otherwise an email asking to join |
+| `live` | A button to the store listing in `stores` |
+| `unlisted` | Keeps its own page but isn't listed anywhere |
+
+`featured: true` gives an app a full-width section on the home page. The rest go in a "More apps" list. A drawing in
+`src/components/Scene.astro` is optional: without one, the section shows the app's icon. Add the app to `src/pages/privacy.astro` too.
+
+Don't turn on GitHub Pages in a repository with the same name as an app's address (a repository called `heirloom` takes over
+`/heirloom/`).
 
 ## Publishing
 

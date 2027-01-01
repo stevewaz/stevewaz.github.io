@@ -1,0 +1,8 @@
+---
+// An app's main button. What it says and does follows the app's stage: see mainAction in src/config.ts.
+import { mainAction } from '../config';
+import type { App } from '../config';
+const { app } = Astro.props as { app: App };
+const action = mainAction(app);
+---
+<a class="btn solid" href={action.href}>{action.label}</a>

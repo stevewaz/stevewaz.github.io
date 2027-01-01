@@ -1,12 +1,12 @@
 ---
-import { site, betaApps, appGroups, href } from '../config';
+import { site, listedApps, appGroups, href } from '../config';
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; }
 const { title, description = site.tagline } = Astro.props;
 const full = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const grouped = appGroups.map((name) => ({ name, items: betaApps.filter((a) => a.group === name) })).filter((g) => g.items.length > 0);
+const grouped = appGroups.map((name) => ({ name, items: listedApps.filter((a) => a.group === name) })).filter((g) => g.items.length > 0);
 ---
 <!doctype html>
 <html lang="en">
@@ -43,7 +43,7 @@ const grouped = appGroups.map((name) => ({ name, items: betaApps.filter((a) => a
                   </div>
                 ))}
               </div>
-              <div class="wrap menu-all"><a href={href() + '#testing'}>How testing works</a></div>
+              {listedApps.some((a) => a.stage === 'beta') && <div class="wrap menu-all"><a href={href() + '#testing'}>How testing works</a></div>}
             </div>
           </details>
           <a href={href('pricing/')}>Pricing</a>
