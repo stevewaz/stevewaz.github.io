@@ -21,7 +21,7 @@ export const site = {
   legalReviewed: false,
 };
 
-/** The headings the Apps menu and the footer list apps under, in order. Add one here when an app doesn't fit. */
+/** The headings the footer lists apps under, in order. Add one here when an app doesn't fit. */
 export const appGroups = ['Work', 'Family', 'Health and outdoors'] as const;
 export type AppGroup = (typeof appGroups)[number];
 
@@ -30,7 +30,7 @@ export type AppGroup = (typeof appGroups)[number];
  *   soon      listed as "Coming soon", with a button to ask about it
  *   beta      on TestFlight, with a button to join
  *   live      in a store (fill in `stores`), with buttons to get it
- *   unlisted  has its own page, but isn't on the home page or in the menu
+ *   unlisted  has its own page, but isn't on the home page or in the footer
  */
 export const stages = ['soon', 'beta', 'live', 'unlisted'] as const;
 export type Stage = (typeof stages)[number];

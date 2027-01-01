@@ -28,28 +28,6 @@ const grouped = appGroups.map((name) => ({ name, items: listedApps.filter((a) =>
     <header class="top">
       <div class="wrap bar">
         <a class="brand" href={href()}><Logo />{site.name}</a>
-        <nav aria-label="Main">
-          <details class="menu">
-            <summary>Apps</summary>
-            <div class="menu-panel">
-              <div class="wrap menu-grid">
-                {grouped.map((g) => (
-                  <div class="menu-group">
-                    <h4>{g.name}</h4>
-                    {g.items.map((a) => (
-                      <a class="menu-app" href={href(a.slug + '/')}>
-                        <img src={href(a.icon)} alt="" width="32" height="32" />
-                        <span><b>{a.name}</b><small>{a.audience}</small></span>
-                      </a>
-                    ))}
-                  </div>
-                ))}
-              </div>
-              {listedApps.some((a) => a.stage === 'beta') && <div class="wrap menu-all"><a href={href() + '#testing'}>How testing works</a></div>}
-            </div>
-          </details>
-          <a href={href('support/')}>Support</a>
-        </nav>
       </div>
     </header>
     <main id="main"><slot /></main>
@@ -84,13 +62,5 @@ const grouped = appGroups.map((name) => ({ name, items: listedApps.filter((a) =>
         <p class="small muted">© {new Date().getFullYear()} {site.name}</p>
       </div>
     </footer>
-    <script is:inline>
-      // The Apps menu is a plain <details>; close it on Escape, on a click outside it, and when a link is chosen.
-      var menu = document.querySelector('.menu');
-      if (menu) {
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
-        document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-      }
-    </script>
   </body>
 </html>

@@ -24,7 +24,7 @@ npm run build      # writes dist/
 2. Add a 256 by 256 icon at `public/img/<address>.png`.
 3. Run `npm run build`. If something is missing or misspelled, the build stops and says what to fix.
 
-The menu, footer, home page and the app's own pages pick it up. `stage` decides what people see:
+The footer, home page and the app's own pages pick it up. `stage` decides what people see:
 
 | `stage` | What it does |
 | --- | --- |
