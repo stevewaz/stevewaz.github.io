@@ -30,6 +30,8 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 8px; }
 
 .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+.mark-navy { fill: #1b3a61; }
+@media (prefers-color-scheme: dark) { .mark-navy { fill: #fff; } }
 .bar { display: flex; align-items: center; padding: 12px 0; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
 .mark { flex: none; }
