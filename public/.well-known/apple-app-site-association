@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["E6RQHL8PNP.com.wasielewski.HeirloomBlazor", "E6RQHL8PNP.simple.heirloom.native"],
+        "components": [{ "/": "/join/heirloom/*" }]
+      }
+    ]
+  }
+}

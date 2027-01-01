@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { apps, appGroups, appPricing, pricingTrial, site, href } from '../config';
+import { betaApps, appGroups, appPricing, pricingTrial, site, href } from '../config';
 
 const byGroup = appGroups
   .map((name) => ({
     name,
-    items: apps
+    items: betaApps
       .filter((a) => a.group === name)
       .map((app) => ({ app, pricing: appPricing.find((p) => p.slug === app.slug) }))
       .filter((x) => x.pricing),
@@ -48,7 +48,7 @@ const byGroup = appGroups
                 </div>
                 <p class="muted">{p.blurb}</p>
                 <ul class="plan-list">{p.features.map((f) => <li>{f}</li>)}</ul>
-                {!p.soon && <a class={`btn${p.best ? ' primary' : ''}`} href={href(app.slug + '/')}>Try the web test version</a>}
+                {!p.soon && <a class={`btn${p.best ? ' primary' : ''}`} href={href(app.slug + '/get/')}>Get the beta</a>}
               </div>
             ))}
           </div>

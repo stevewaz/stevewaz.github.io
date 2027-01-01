@@ -1,55 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
 import StoreBadges from '../../components/StoreBadges.astro';
+import TestButton from '../../components/TestButton.astro';
 import { apps, href } from '../../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 const { app } = Astro.props;
-let n = 0;
-const step = () => ++n;
 ---
-<Base title={`Get ${app.name}`} description={`How to get ${app.name} on iPhone, iPad and Android, and how to try the web version, which is for testing only. It is in beta, with no card needed.`}>
-  <section class="hero app-hero" style={`--accent:${app.accent}`}>
-    <div class="wrap narrow">
-      <img class="big-icon" src={href(app.icon)} alt={`${app.name} icon`} width="96" height="96" />
-      <p class="eyebrow">{`Beta · ${app.account ? 'Account' : 'No account'} · No card needed`}</p>
-      <h1>Get {app.name}</h1>
-      <p class="lead">The iPhone, iPad and Android apps are coming to the Apple App Store and Google Play. Until then you can try the web version, which is for testing only.</p>
-    </div>
-  </section>
-
+<Base title={`Get ${app.name}`} description={`How to get ${app.name} while it is in beta.`}>
   <section class="wrap section narrow" style={`--accent:${app.accent}`}>
-    <ol class="get-steps">
-      <li class="card get-step">
-        <span class="num">{step()}</span>
-        <div>
-          <h2>Try {app.name} on the web (for testing)</h2>
-          <p>It opens in your browser so you can look around. It is for testing only: there is no sign-in, and what you enter is not kept.</p>
-          <a class="btn" href={app.appUrl}>Try {app.name} (for testing)</a>
-        </div>
-      </li>
-
-      {app.account && (
-        <li class="card get-step">
-          <span class="num">{step()}</span>
-          <div>
-            <h2>Create your account in the app</h2>
-            <p>{app.account} Accounts are made in the iPhone, iPad and Android app, not on the web. There is nothing to pay.</p>
-          </div>
-        </li>
-      )}
-
-      <li class="card get-step">
-        <span class="num">{step()}</span>
-        <div>
-          <h2>Get the app</h2>
-          <p>The iPhone, iPad and Android versions are on their way. These buttons will link to the store listings when they are live.</p>
-          <StoreBadges apple={app.stores?.apple} google={app.stores?.google} />
-        </div>
-      </li>
-    </ol>
-
-    <p class="center" style="margin-top: 32px"><a href={href(app.slug + '/')}>Back to {app.name}</a> · <a href={href('support/')}>Need help?</a></p>
+    <img class="big-icon" src={href(app.icon)} alt="" width="96" height="96" />
+    <h1>Get {app.name}</h1>
+    {app.testflight ? (
+      <>
+        <p class="lead">{app.name} is in beta on iPhone and iPad, through Apple's free TestFlight app.</p>
+        <ol class="steps">
+          <li>{app.testflightUrl ? 'Install TestFlight from the App Store on your iPhone or iPad.' : 'Send us the email address you use for your Apple Account.'}</li>
+          <li>{app.testflightUrl ? 'Tap the button below on that device.' : 'Install TestFlight from the App Store on your iPhone or iPad.'}</li>
+          <li>{app.testflightUrl ? `Choose Install, then open ${app.name}.` : `Open the invitation we send you, and install ${app.name}.`}</li>
+        </ol>
+        <p><TestButton app={app} /></p>
+      </>
+    ) : (
+      <p class="lead">{app.name} is not in the stores yet.{app.appUrl && ' You can try the web version, which is for testing only: what you enter is not kept.'}</p>
+    )}
+    {app.appUrl && <p><a class="btn" href={app.appUrl}>Try the web test version</a></p>}
+    <h2>In the stores</h2>
+    <StoreBadges apple={app.stores?.apple} google={app.stores?.google} android={app.android} />
+    <p><a href={href(app.slug + '/')}>About {app.name}</a> · <a href={href('support/')}>Need help?</a></p>
   </section>
 </Base>

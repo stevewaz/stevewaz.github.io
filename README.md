@@ -1,6 +1,6 @@
 # The apps site
 
-A small static site (Astro) that introduces the apps, shows where to get them (the web today, with App Store and Google Play placeholders), and holds the support,
+The WazWare company site (Astro). It introduces the apps in beta on TestFlight, one section each, and holds the support,
 terms, privacy and refund pages. It is the page Stripe and customers will look at.
 
 ```bash
@@ -13,12 +13,16 @@ npm run build      # writes dist/
 
 | Setting | What it is |
 | --- | --- |
-| `site.name` | The brand name. It is a working name ("Waz Apps"); changing it changes the header, footer and page titles |
+| `site.name` | The brand name. It is "WazWare"; changing it changes the header, footer and page titles |
 | `site.contactEmail` | Where feedback and questions go. It appears on Support, Terms, Privacy and Refunds |
 | `site.legalReviewed` | Leave `false` until a lawyer has looked at the legal pages. While it is `false` they show a "draft" notice |
 | `apps[]` | Each app's name, text, features, accent colour, icon (`public/img/`), status and live link (`appUrl`) |
 
-Each app gets its own page at `/<slug>/` (`/simple-kennel/`, `/coach-board/`, `/heirloom/`, `/family-game-night/`, `/steady/`, `/fishlog/`) from
+Apps with `testflight: true` are on the home page, in the menu and on the Pricing page. The others keep their own page but aren't listed.
+Set an app's `testflightUrl` to its public TestFlight link and its button opens TestFlight instead of an email. Each app on the home page
+also needs a drawing in `src/components/Scene.astro`.
+
+Each app gets its own page at `/<slug>/` (`/simple-kennel/`, `/coach-board/`, `/heirloom/`, `/family-game-night/`, `/kettlebell-rack/`, `/steady/`, `/fishlog/`) from
 `src/pages/[slug].astro`. Add an app by adding an entry to `apps`.
 
 ## Publishing

@@ -1,68 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
 import StoreBadges from '../components/StoreBadges.astro';
-import { apps, href, site } from '../config';
+import TestButton from '../components/TestButton.astro';
+import { apps, betaApps, href } from '../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 const { app } = Astro.props;
 ---
 <Base title={app.name} description={app.short}>
-  <section class="hero app-hero" style={`--accent:${app.accent}`}>
-    <div class="wrap">
-      <img class="big-icon" src={href(app.icon)} alt={`${app.name} icon`} width="96" height="96" />
-      <p class="eyebrow">{app.audience} · {app.status}</p>
-      <h1>{app.headline}</h1>
-      <p class="lead">{app.intro}</p>
-      <div class="cta">
-        <a class="btn primary" href={href(app.slug + '/get/')}>Get {app.name}</a>
-        <a class="btn" href={app.appUrl}>Open on the web</a>
+  <section class="poster" style={`--ground:${app.ground}`}>
+    <div class="wrap poster-in">
+      <div>
+        <p class="poster-name"><img src={href(app.icon)} alt="" width="52" height="52" />{app.name}</p>
+        <h1>{app.headline}</h1>
+        <p class="poster-text">{app.intro}</p>
+        <ul class="facts">{app.good.map((g) => <li>{g}</li>)}</ul>
+        <div class="cta">
+          {app.testflight && <TestButton app={app} />}
+          {!app.testflight && !app.appUrl && <a class="btn solid" href={href('support/')}>Ask about {app.name}</a>}
+          {app.appUrl && <a class={`btn ${app.testflight ? 'line' : 'solid'}`} href={app.appUrl}>Try the web test version</a>}
+        </div>
       </div>
-      <ul class="ticks">{app.good.map((g) => <li>{g}</li>)}</ul>
+      {['simple-kennel', 'fishlog'].includes(app.slug) || app.testflight ? <Scene slug={app.slug} /> : <img class="poster-icon" src={href(app.icon)} alt="" width="256" height="256" />}
     </div>
   </section>
 
   <section class="wrap section" style={`--accent:${app.accent}`}>
     <h2>What you can do</h2>
-    <div class="grid features">
-      {app.features.map((f) => <div class="card feature"><h3>{f.title}</h3><p>{f.text}</p></div>)}
+    <div class="does">
+      {app.features.map((f) => <div><h3>{f.title}</h3><p>{f.text}</p></div>)}
     </div>
   </section>
 
-  <section class="wrap section narrow" style={`--accent:${app.accent}`}>
-    <h2>On iPhone, iPad and Android, with a web version for testing</h2>
-    <p>The web version of {app.name} is for testing only. You can try it in any modern browser, but what you enter is not kept, and there is no sign-in or syncing there. The iPhone, iPad and Android apps, which are where your information is kept, are coming to the Apple App Store and Google Play.</p>
-    <StoreBadges apple={app.stores?.apple} google={app.stores?.google} />
-    <p><a class="btn" href={app.appUrl}>Try {app.name} in your browser (for testing)</a></p>
-  </section>
-
-  <section class="band" style={`--accent:${app.accent}`}>
-    <div class="wrap section narrow">
-      <div class="card getcard">
-        <span class="pill big">{app.pricing.title}</span>
-        <p class="price"><strong>Beta</strong><span class="muted">{app.account ? 'account' : 'no account'}, no card needed</span></p>
+  <section class="band">
+    <div class="wrap section split">
+      <div>
+        <h2>{app.testflight ? 'In beta on TestFlight' : 'In beta'}</h2>
         <p>{app.pricing.text}</p>
+        {app.account && <p>{app.account}</p>}
         {app.notYet && <p class="note">{app.notYet}</p>}
-        <div class="cta">
-          <a class="btn primary" href={href(app.slug + '/get/')}>Get {app.name}</a>
-          <a class="btn" href={href('support/')}>Ask a question</a>
-        </div>
+      </div>
+      <div>
+        <h3>Where it runs</h3>
+        <p>{app.runsOn}. {app.testflight && 'Testing is on iPhone and iPad.'}</p>
+        {app.appUrl && <p>The web version is for testing only. What you enter in it is not kept.</p>}
+        <StoreBadges apple={app.stores?.apple} google={app.stores?.google} android={app.android} />
       </div>
     </div>
   </section>
 
-  <section class="wrap section narrow">
-    <h2>Other apps</h2>
-    <div class="grid apps">
-      {apps.filter((a) => a.slug !== app.slug).map((a) => (
-        <a class="card app-card" href={href(a.slug + '/')} style={`--accent:${a.accent}`}>
-          <img class="icon" src={href(a.icon)} alt="" width="48" height="48" loading="lazy" />
-          <div><h3>{a.name}</h3><p>{a.short}</p></div>
-        </a>
+  <section class="wrap section">
+    <h2>More from WazWare</h2>
+    <div class="shelf small">
+      {betaApps.filter((a) => a.slug !== app.slug).map((a) => (
+        <a href={href(a.slug + '/')}><img src={href(a.icon)} alt="" width="256" height="256" loading="lazy" /><span>{a.name}</span></a>
       ))}
-      <div class="card app-card">
-        <div><h3>More apps coming soon</h3><p>We are always building the next one.</p></div>
-      </div>
     </div>
   </section>
 </Base>

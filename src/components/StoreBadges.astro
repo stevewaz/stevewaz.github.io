@@ -2,7 +2,8 @@
 // Placeholders for the App Store and Google Play listings. Give an app `stores: { apple: '…', google: '…' }` in
 // src/config.ts and the matching badge becomes a real link; until then it reads "Coming soon". When a listing is live, swap
 // these for the official Apple and Google badge artwork (both companies publish rules for how their badges are used).
-const { apple, google } = Astro.props as { apple?: string; google?: string };
+// The Google Play badge only shows for apps with an Android version planned (`android: true`) or a listing.
+const { apple, google, android } = Astro.props as { apple?: string; google?: string; android?: boolean };
 ---
 <div class="stores">
   {apple ? (
@@ -21,7 +22,7 @@ const { apple, google } = Astro.props as { apple?: string; google?: string };
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M5 2.8v18.4a1 1 0 0 0 1.5.86l15-9.2a1 1 0 0 0 0-1.72l-15-9.2A1 1 0 0 0 5 2.8z"/></svg>
       <span><small>Get it on</small><b>Google Play</b></span>
     </a>
-  ) : (
+  ) : android && (
     <span class="store soon" aria-label="Google Play: coming soon">
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M5 2.8v18.4a1 1 0 0 0 1.5.86l15-9.2a1 1 0 0 0 0-1.72l-15-9.2A1 1 0 0 0 5 2.8z"/></svg>
       <span><small>Coming soon to</small><b>Google Play</b></span>

@@ -1,11 +1,12 @@
 ---
-import { site, apps, appGroups, href } from '../config';
+import { site, betaApps, appGroups, href } from '../config';
+import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; }
 const { title, description = site.tagline } = Astro.props;
 const full = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const grouped = appGroups.map((name) => ({ name, items: apps.filter((a) => a.group === name) })).filter((g) => g.items.length > 0);
+const grouped = appGroups.map((name) => ({ name, items: betaApps.filter((a) => a.group === name) })).filter((g) => g.items.length > 0);
 ---
 <!doctype html>
 <html lang="en">
@@ -17,14 +18,14 @@ const grouped = appGroups.map((name) => ({ name, items: apps.filter((a) => a.gro
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap bar">
-        <a class="brand" href={href()}><span class="mark" aria-hidden="true">{site.name.slice(0, 1)}</span>{site.name}</a>
+        <a class="brand" href={href()}><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#E5322D" /><path d="M6.5 10l4.6 12.5L16 12l4.9 10.5L25.500 10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>{site.name}</a>
         <nav aria-label="Main">
           <details class="menu">
             <summary>Apps</summary>
@@ -42,7 +43,7 @@ const grouped = appGroups.map((name) => ({ name, items: apps.filter((a) => a.gro
                   </div>
                 ))}
               </div>
-              <div class="wrap menu-all"><a href={href() + '#apps'}>See all apps</a></div>
+              <div class="wrap menu-all"><a href={href() + '#testing'}>How testing works</a></div>
             </div>
           </details>
           <a href={href('pricing/')}>Pricing</a>
@@ -50,13 +51,12 @@ const grouped = appGroups.map((name) => ({ name, items: apps.filter((a) => a.gro
         </nav>
       </div>
     </header>
-    <p class="test-bar"><b>The web versions of these apps are for testing only.</b> Nothing you enter in them is kept. The real apps are for iPhone, iPad and Android.</p>
     <main id="main"><slot /></main>
     <footer class="foot">
       <div class="wrap">
         <div class="cols">
           <div>
-            <a class="brand" href={href()}><span class="mark" aria-hidden="true">{site.name.slice(0, 1)}</span>{site.name}</a>
+            <a class="brand" href={href()}><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#E5322D" /><path d="M6.5 10l4.6 12.5L16 12l4.9 10.5L25.500 10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>{site.name}</a>
             <p class="muted">{site.tagline}</p>
           </div>
           <div>

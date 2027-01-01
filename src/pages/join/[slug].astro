@@ -1,0 +1,46 @@
+---
+// Where an invite link lands when the app didn't open by itself: https://stevewaz.github.io/join/heirloom/#kitchen.SECRET
+// The part after the # (what is being shared, and the key to it) never leaves the phone: browsers don't send it to a website,
+// and this page only uses it to build the button that opens the app.
+import Base from '../../layouts/Base.astro';
+import StoreBadges from '../../components/StoreBadges.astro';
+import { apps, href } from '../../config';
+export function getStaticPaths() {
+  return apps.filter((app) => app.joinScheme).map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+const { app } = Astro.props;
+const scheme = app.joinScheme;
+---
+<Base title={`Open in ${app.name}`} description={`Someone shared something with you in ${app.name}. Open it in the app.`}>
+  <section class="hero app-hero" style={`--accent:${app.accent}`}>
+    <div class="wrap narrow">
+      <img class="big-icon" src={href(app.icon)} alt={`${app.name} icon`} width="96" height="96" />
+      <h1>Someone shared something with you in {app.name}</h1>
+      <p class="lead" id="join-lead">Open it in the {app.name} app on this phone or tablet.</p>
+      <p><a class="btn" id="join-open" href={href(app.slug + '/get/')}>Open in {app.name}</a></p>
+      <p class="muted" id="join-note">What was shared is encrypted, and the key is in your link, not on this website. Links to a recipe work for seven days.</p>
+    </div>
+  </section>
+
+  <section class="wrap section narrow" style={`--accent:${app.accent}`}>
+    <div class="card">
+      <h2>Don't have {app.name} yet?</h2>
+      <p>Install it, then come back and tap the link you were sent again.</p>
+      <StoreBadges apple={app.stores?.apple} google={app.stores?.google} android={app.android} />
+    </div>
+    <p class="center" style="margin-top: 32px"><a href={href(app.slug + '/')}>About {app.name}</a> · <a href={href('support/')}>Need help?</a></p>
+  </section>
+
+  <script is:inline define:vars={{ scheme }}>
+    // A second link opened in this tab only changes the part after the #, which doesn't load the page again by itself.
+    addEventListener('hashchange', () => location.reload());
+    const open = document.getElementById('join-open');
+    if (/^#[a-z]{1,20}\.[A-Za-z0-9_-]{43}$/.test(location.hash)) {
+      open.href = scheme + '://join' + location.hash;
+    } else {
+      document.getElementById('join-lead').textContent = 'This link is incomplete. Ask for it to be sent again, and tap it rather than typing it.';
+      document.getElementById('join-note').hidden = true;
+      open.textContent = 'Get the app';
+    }
+  </script>
+</Base>
