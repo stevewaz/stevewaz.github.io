@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import StoreBadges from '../../components/StoreBadges.astro';
 import AppButton from '../../components/AppButton.astro';
-import { apps, href } from '../../config';
+import { apps, href, androidAsk } from '../../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
@@ -23,6 +23,12 @@ const { app } = Astro.props;
           <li>{app.testflightUrl ? `Choose Install, then open ${app.name}.` : `Open the invitation we send you, and install ${app.name}.`}</li>
         </ol>
         <p><AppButton app={app} /></p>
+        {app.android && !app.stores?.google && (
+          <>
+            <h2>On Android?</h2>
+            <p>An Android version of {app.name} is on the way. <a href={androidAsk(app)}>Ask us to tell you when you can test it</a>.</p>
+          </>
+        )}
       </>
     ) : (
       <p class="lead">{app.name} is not in the stores yet.{app.appUrl && ' You can try the web version, which is for testing only: what you enter is not kept.'}</p>

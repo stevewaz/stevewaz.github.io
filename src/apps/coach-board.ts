@@ -10,7 +10,7 @@ export default {
   audience: 'For coaches and teams',
   accent: '#2AA9E0',
   ground: '#0B4468',
-  runsOn: 'iPhone, iPad, Mac and Android',
+  runsOn: 'iPhone, iPad and Mac',
   android: true,
   headline: 'Draw the play. Then watch it run.',
   intro: 'A play designer that actually moves, plus your roster, schedule and team chat. Built for youth and school coaches.',

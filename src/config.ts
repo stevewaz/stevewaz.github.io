@@ -9,8 +9,8 @@ export const site = {
   name: 'WazWare',
   /** The big line at the top of the home page. */
   headline: 'Simple apps for everyday life.',
-  lead: 'WazWare makes apps for iPhone and iPad. They are in beta testing now, and you can help us get them right.',
-  tagline: 'Simple apps for everyday life, on iPhone and iPad. Now in beta testing on TestFlight.',
+  lead: 'WazWare makes apps for iPhone, iPad and Android. They are in beta testing on iPhone and iPad now, and Android versions of some are on the way.',
+  tagline: 'Simple apps for everyday life, on iPhone, iPad and Android. Now in beta testing on iPhone and iPad, with Android on the way.',
   /** Where feedback and questions go (it appears on the Support, Terms, Privacy and Refunds pages). */
   contactEmail,
   /** Every email link on the site pre-fills this subject, so a Gmail filter can match it ("subject:[WazWare]"). */
@@ -66,7 +66,7 @@ export interface AppFile {
   ground: string;
   /** What it runs on, in words. */
   runsOn: string;
-  /** An Android version is planned, so the Google Play badge is shown. */
+  /** An Android version is on the way: the site says so, and shows the Google Play badge. Leave Android out of `runsOn`. */
   android?: boolean;
   /** The app's public TestFlight link (App Store Connect > TestFlight > a group > Public Link). Until it is set, the button sends an email asking to join. */
   testflightUrl?: string;
@@ -134,6 +134,14 @@ export function mainAction(app: App): { label: string; href: string } {
     : { label: `Ask to test ${app.name}`, href: mail(`Test ${app.name}`, `I'd like to test ${app.name}.\n\nThe Apple Account email I use for TestFlight: `) };
   return { label: `Ask about ${app.name}`, href: app.stage === 'soon' ? mail(`About ${app.name}`) : href('support/') };
 }
+
+/** What an app runs on, in a sentence or two. */
+export const platforms = (app: App): string =>
+  app.stores?.google ? `${app.runsOn}, plus Android.` : `${app.runsOn}.${app.android ? ' Android is on the way.' : ''}`;
+
+/** An email asking to hear when an app's Android version can be tested. */
+export const androidAsk = (app?: App): string =>
+  mail(`${app?.name ?? 'Apps'} on Android`, `Please let me know when I can test ${app?.name ?? 'your apps'} on Android.`);
 
 /** An app's stage, in a few words. */
 export const stageLabel: Record<Stage, string> = { soon: 'Coming soon', beta: 'In beta on TestFlight', live: 'Available now', unlisted: 'In beta' };

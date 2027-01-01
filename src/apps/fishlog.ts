@@ -9,7 +9,7 @@ export default {
   audience: 'For anglers',
   accent: '#12525A',
   ground: '#12525A',
-  runsOn: 'iPhone, iPad, Mac and Android',
+  runsOn: 'iPhone, iPad and Mac',
   android: true,
   appUrl: 'https://stevewaz.github.io/fishlog_blazor/',
   headline: 'Every catch, every trip, in one simple log.',

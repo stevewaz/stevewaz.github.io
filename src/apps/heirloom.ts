@@ -10,7 +10,7 @@ export default {
   audience: 'For home cooks and families',
   accent: '#D67F48',
   ground: '#7A3D1D',
-  runsOn: 'iPhone, iPad, Mac and Android',
+  runsOn: 'iPhone, iPad and Mac',
   android: true,
   joinScheme: 'heirloom',
   headline: 'The recipes that matter, kept together.',

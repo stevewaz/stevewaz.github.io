@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, href } from '../config';
+import { site, href, androidAsk } from '../config';
 ---
 <Base title="Support" description="Get help or share an idea.">
   <section class="wrap section narrow">
@@ -12,6 +12,8 @@ import { site, href } from '../config';
     <h2>Quick answers</h2>
     <h3>How do I get an app?</h3>
     <p>The apps are in beta on iPhone and iPad. Pick one on the <a href={href()}>home page</a> and ask to test it, and we will send an invitation for TestFlight, Apple's free app for trying apps early.</p>
+    <h3>Is there an Android version?</h3>
+    <p>Android versions of some apps are on the way, and each app's page says if it is one of them. They can't be tested yet. <a href={androidAsk()}>Ask us to tell you when they can</a>.</p>
     <h3>Why can't I find the app in the App Store or Google Play?</h3>
     <p>The apps are not listed there yet. For now they come through TestFlight.</p>
     <h3>My test version says it has expired.</h3>

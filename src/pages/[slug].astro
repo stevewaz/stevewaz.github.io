@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import AppButton from '../components/AppButton.astro';
-import { apps, listedApps, stageLabel, site, href } from '../config';
+import { apps, listedApps, stageLabel, site, href, platforms } from '../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
@@ -44,7 +44,7 @@ const listed = app.stage !== 'unlisted';
       </div>
       <div>
         <h3>Where it runs</h3>
-        <p>{app.runsOn}. {app.stage === 'beta' && 'Testing is on iPhone and iPad.'}</p>
+        <p>{platforms(app)} {app.stage === 'beta' && 'Testing is on iPhone and iPad for now.'}</p>
         {app.appUrl && <p>The web version is for testing only. What you enter in it is not kept.</p>}
         <StoreBadges apple={app.stores?.apple} google={app.stores?.google} android={app.android} />
       </div>

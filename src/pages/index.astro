@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import AppButton from '../components/AppButton.astro';
-import { listedApps, stageLabel, href, site } from '../config';
+import { listedApps, stageLabel, platforms, androidAsk, href, site } from '../config';
 const featured = listedApps.filter((a) => a.featured);
+const onAndroid = listedApps.filter((a) => a.android && !a.stores?.google);
 const more = listedApps.filter((a) => !a.featured);
 ---
 <Base>
@@ -32,6 +33,7 @@ const more = listedApps.filter((a) => !a.featured);
               <AppButton app={a} />
               <a class="btn line" href={href(a.slug + '/')} aria-label={`See what ${a.name} does`}>See what it does</a>
             </div>
+            <p class="runs">{platforms(a)}</p>
           </div>
           <Scene app={a} />
         </div>
@@ -60,6 +62,7 @@ const more = listedApps.filter((a) => !a.featured);
       <li><h3>Install TestFlight</h3><p>It is Apple's free app for trying apps before they reach the App Store. Your invitation opens in it.</p></li>
       <li><h3>Tell us what you think</h3><p>Send feedback from TestFlight or by email. Test versions stop working after 90 days, so keep yours updated.</p></li>
     </ol>
+    {onAndroid.length > 0 && <p><b>On Android?</b> Versions of {new Intl.ListFormat('en-US').format(onAndroid.map((a) => a.name)).replace(', and ', ' and ')} are on the way. <a href={androidAsk()}>Ask us to tell you when you can test them</a>.</p>}
     <p><a href={href('support/')}>Questions about testing? Get in touch.</a></p>
   </section>}
 </Base>

@@ -116,6 +116,8 @@ nav .menu-all a { color: var(--brand); font-weight: 650; }
 .foot a:not(.brand):hover { color: var(--brand); }
 @media (max-width: 720px) { .foot .cols { grid-template-columns: 1fr 1fr; } .hero { padding-top: 48px; } }
 
+.poster .runs { margin: 16px 0 0; font-size: .9rem; opacity: .85; }
+
 /* App Store and Google Play badges (placeholders until the listings exist: see components/StoreBadges.astro) */
 .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 .store { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; background: #111; color: #fff; text-decoration: none; border: 1px solid #111; }
