@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import AppButton from '../components/AppButton.astro';
-import { listedApps, stageLabel, platforms, androidAsk, href, site } from '../config';
+import { listedApps, stageLabel, platforms, webLabel, androidAsk, href, site } from '../config';
 const featured = listedApps.filter((a) => a.featured);
 const onAndroid = listedApps.filter((a) => a.android && !a.stores?.google);
 const more = listedApps.filter((a) => !a.featured);
@@ -31,6 +31,7 @@ const more = listedApps.filter((a) => !a.featured);
             <ul class="facts">{a.good.map((g) => <li>{g}</li>)}</ul>
             <div class="cta">
               <AppButton app={a} />
+              {a.appUrl && <a class="btn line" href={a.appUrl} aria-label={`${webLabel(a)}: ${a.name}`}>{webLabel(a)}</a>}
               <a class="btn line" href={href(a.slug + '/')} aria-label={`See what ${a.name} does`}>See what it does</a>
             </div>
             <p class="runs">{platforms(a)}</p>

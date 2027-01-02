@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Scene from '../components/Scene.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import AppButton from '../components/AppButton.astro';
-import { apps, listedApps, stageLabel, site, href, platforms, stageNote } from '../config';
+import { apps, listedApps, stageLabel, site, href, platforms, stageNote, webLabel, webNote } from '../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
@@ -20,7 +20,7 @@ const listed = app.stage !== 'unlisted';
         <ul class="facts">{app.good.map((g) => <li>{g}</li>)}</ul>
         <div class="cta">
           {(listed || !app.appUrl) && <AppButton app={app} />}
-          {app.appUrl && <a class={`btn ${listed ? 'line' : 'solid'}`} href={app.appUrl}>Try the web test version</a>}
+          {app.appUrl && <a class={`btn ${listed ? 'line' : 'solid'}`} href={app.appUrl}>{webLabel(app)}</a>}
         </div>
       </div>
       <Scene app={app} />
@@ -44,8 +44,8 @@ const listed = app.stage !== 'unlisted';
       </div>
       <div>
         <h3>Where it runs</h3>
-        <p>{platforms(app)} {app.stage === 'beta' && 'Testing is on iPhone and iPad for now.'}</p>
-        {app.appUrl && <p>The web version is for testing only. What you enter in it is not kept.</p>}
+        <p>{platforms(app)} {app.stage === 'beta' && `Testing is on iPhone and iPad${app.webSaves ? ', and in your browser,' : ''} for now.`}</p>
+        {app.appUrl && <p>{webNote(app)}</p>}
         <StoreBadges apple={app.stores?.apple} google={app.stores?.google} android={app.android} />
       </div>
     </div>

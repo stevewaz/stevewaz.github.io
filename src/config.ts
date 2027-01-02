@@ -60,6 +60,8 @@ export interface AppFile {
   stores?: { apple?: string; google?: string };
   /** A web version that is live, for testing only. Leave it out when there isn't one. */
   appUrl?: string;
+  /** The web version signs in and saves to the same account as the app. Without this the site says that what you enter in it is not kept. */
+  webSaves?: boolean;
   /** Set when the app sends https invite links (/join/<address>/#kind.SECRET): the address scheme that opens the app. Gives it a join page. */
   joinScheme?: string;
   headline: string;
@@ -116,6 +118,14 @@ export function mainAction(app: App): { label: string; href: string } {
     : { label: `Ask to test ${app.name}`, href: mail(`Test ${app.name}`, `I'd like to test ${app.name}.\n\nThe Apple Account email I use for TestFlight: `) };
   return { label: `Ask about ${app.name}`, href: app.stage === 'soon' ? mail(`About ${app.name}`) : href('support/') };
 }
+
+/** The words on the button to an app's web version. */
+export const webLabel = (app: App): string => app.webSaves ? 'Test it in your browser' : 'Try the web test version';
+
+/** What happens to what you enter in an app's web version. */
+export const webNote = (app: App): string => app.webSaves
+  ? 'The browser version is in testing too. It uses the same account as the app, so what you enter is saved.'
+  : 'The web version is for testing only. What you enter in it is not kept.';
 
 /** What an app runs on, in a sentence or two. */
 export const platforms = (app: App): string =>

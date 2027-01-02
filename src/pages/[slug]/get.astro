@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import StoreBadges from '../../components/StoreBadges.astro';
 import AppButton from '../../components/AppButton.astro';
-import { apps, href, androidAsk } from '../../config';
+import { apps, href, androidAsk, webLabel, webNote } from '../../config';
 export function getStaticPaths() {
   return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
@@ -33,7 +33,8 @@ const { app } = Astro.props;
     ) : (
       <p class="lead">{app.name} is not in the stores yet.{app.appUrl && ' You can try the web version, which is for testing only: what you enter is not kept.'}</p>
     )}
-    {app.appUrl && <p><a class="btn" href={app.appUrl}>Try the web test version</a></p>}
+    {app.webSaves && <><h2>In your browser</h2><p>{webNote(app)}</p></>}
+    {app.appUrl && <p><a class="btn" href={app.appUrl}>{webLabel(app)}</a></p>}
     <h2>In the stores</h2>
     <StoreBadges apple={app.stores?.apple} google={app.stores?.google} android={app.android} />
     <p><a href={href(app.slug + '/')}>About {app.name}</a> · <a href={href('support/')}>Need help?</a></p>
